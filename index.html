@@ -2,12 +2,80 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/src/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>kdtype</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kdtype · Typing game for kids</title>
+    <link rel="icon" href="favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Itim&family=Inter:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/styles.css" />
+    <script defer src="assets/app.js"></script>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <noscript>
+      <div class="no-js">This experience requires JavaScript to run.</div>
+    </noscript>
+    <main class="layout">
+      <section class="game" id="game" data-state="loading" aria-live="polite">
+        <header class="game__header">
+          <h1 class="game__title">Kid Type</h1>
+          <p class="game__subtitle">Type each highlighted letter to finish the word.</p>
+        </header>
+        <div class="game__word" data-role="letters" aria-label="Current word"></div>
+        <p class="game__message" data-role="message">Loading word…</p>
+        <div class="game__actions">
+          <button type="button" class="button" data-role="next">Next word</button>
+        </div>
+        <input
+          type="text"
+          data-role="capture"
+          class="game__capture"
+          inputmode="text"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          aria-hidden="true"
+        />
+      </section>
+      <aside class="settings" aria-labelledby="settings-title">
+        <div class="settings__inner">
+          <h2 class="settings__title" id="settings-title">Settings</h2>
+          <div class="settings__group">
+            <label class="settings__label" for="setting-length">Word difficulty</label>
+            <select id="setting-length" class="settings__select" data-role="length">
+              <option value="3">Up to 3 letters</option>
+              <option value="4" selected>Up to 4 letters</option>
+              <option value="5">Up to 5 letters</option>
+              <option value="6">Up to 6 letters</option>
+            </select>
+          </div>
+          <div class="settings__group">
+            <label class="settings__label" for="setting-casing">Display casing</label>
+            <select id="setting-casing" class="settings__select" data-role="casing">
+              <option value="lower" selected>lowercase</option>
+              <option value="upper">UPPERCASE</option>
+              <option value="start">Start case</option>
+            </select>
+          </div>
+          <div class="settings__group settings__checkbox">
+            <label>
+              <input type="checkbox" id="setting-ignore-case" data-role="ignore-case" checked />
+              Ignore typed letter casing
+            </label>
+          </div>
+          <div class="settings__group settings__hint">
+            <p>Finished a word? Press the space bar, Enter, or tap the Next button.</p>
+          </div>
+        </div>
+      </aside>
+    </main>
+    <footer class="footer">
+      <small>Made for practicing keyboard skills. Words are filtered to avoid inappropriate language.</small>
+    </footer>
   </body>
 </html>
